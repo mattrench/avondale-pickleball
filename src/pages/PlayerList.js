@@ -108,9 +108,11 @@ const PlayerList = () => {
         let newCourts = [];
         let attendingPlayers = getAttendingPlayers();
         attendingPlayers = attendingPlayers.sort((a, b) => {
-            if (a["Average ALL"] > b["Average ALL"])
+            let aScore = parseFloat(a["Average ALL"]);
+            let bScore = parseFloat(b["Average ALL"]);
+            if (aScore > bScore)
                 return -1;
-            if (a["Average ALL"] < b["Average ALL"]) {
+            if (aScore < bScore) {
                 return 1;
             }
             return 0;
